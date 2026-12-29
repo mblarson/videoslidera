@@ -1,0 +1,25 @@
+CHECKLIST DO RETIRO | UMADEMATS
+Videoaula institucional • Português do Brasil • 24 cenas • 4min17s
+
+MÚSICA
+“Feelin Good” de Kevin MacLeod (incompetech.com) • ISRC USUAN1100475
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Feelin%20Good.mp3
+Catálogo do autor https://incompetech.com/music/royalty-free/pieces.json
+Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+A faixa foi recortada, repetida, sincronizada, equalizada e mixada com redução automática durante a fala. Alguns ataques foram invertidos ou transpostos para criar efeitos de transição. Mantenha o crédito, os links e a indicação das alterações ao compartilhar.
+
+CONTEÚDO E ARTE
+Fonte e identidade visual fornecidas no arquivo Checklist_do_Retiro_UMADEMATS (2).pdf. A marca permanece de seu titular. A licença da música abrange a faixa musical. Personagens fictícios e ambientes modelados por código para esta produção. O cabo de guerra é um exemplo ilustrativo. A pontuação não tem valores definidos.
+
+VOZ E EFEITOS
+Locução masculina em português brasileiro e efeitos sintetizados com Sound. Houve edição de dicção, altura, tempo, posição estéreo e dinâmica. Aplicam-se os termos do serviço da conta utilizada. Sem declaração de exclusividade.
+
+TIPOGRAFIA
+Anton e Poppins • SIL Open Font License 1.1
+https://github.com/google/fonts/tree/main/ofl/anton
+https://github.com/google/fonts/tree/main/ofl/poppins
+Textos de licença incluídos em fontes/prepro no projeto.
+
+FERRAMENTAS
+Blender (GPL), Python (PSF), ModernGL, Mesa, HyperFrames 0.10.81 (Apache 2.0), GSAP (licença padrão da GreenSock) e FFmpeg com libx264. As ferramentas são instaladas separadamente, conforme as licenças de cada distribuição.
