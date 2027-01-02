@@ -1,0 +1,42 @@
+name: Pulso • ElevenLabs
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: Verificar conexão ou gerar áudio com créditos da conta
+        type: choice
+        default: verificar
+        options: [verificar, previa, completo]
+        required: true
+      voice_id:
+        description: ID de uma voz licenciada (opcional para seleção automática)
+        type: string
+        required: false
+permissions:
+  contents: read
+jobs:
+  narracao:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Portal-2027-Pulso
+      - name: Preparar FFmpeg
+        if: inputs.modo != 'verificar'
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Processar locução
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ inputs.voice_id || vars.ELEVENLABS_VOICE_ID }}
+          MODO: ${{ inputs.modo }}
+        run: python3 Portal-2027-Pulso/ElevenLabs/narrar.py "$MODO"
+      - uses: actions/upload-artifact@v4
+        if: inputs.modo != 'verificar'
+        with:
+          name: Pulso-ElevenLabs-${{ inputs.modo }}
+          path: Portal-2027-Pulso/ElevenLabs/saida/
+          retention-days: 7
+          if-no-files-found: error
