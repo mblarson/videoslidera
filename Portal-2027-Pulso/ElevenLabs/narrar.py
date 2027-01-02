@@ -16,6 +16,8 @@ def api(path, data=None):
         key = getpass.getpass('Chave ElevenLabs (oculta): ')
     if not key:
         raise SystemExit('Configure ELEVENLABS_API_KEY.')
+    if key.strip().startswith(('ELEVENLABS_API_KEY=', 'Bearer ', 'xi-api-key:')) or key.strip()[:1] in ('"', "'"):
+        raise SystemExit('O segredo contém prefixo ou aspas. Salve apenas a chave.')
     req = request.Request('https://api.elevenlabs.io/'+path,
         data=None if data is None else json.dumps(data).encode(),
         headers={'xi-api-key':key.strip(), 'Content-Type':'application/json'})
@@ -23,7 +25,15 @@ def api(path, data=None):
         with request.build_opener(NoRedirect()).open(req, timeout=180) as res:
             return json.load(res)
     except error.HTTPError as e:
-        raise SystemExit(f'ElevenLabs HTTP {e.code}. Verifique a chave, escopos, voz e créditos. Nenhuma repetição automática.')
+        try:
+            detail=json.loads(e.read()).get("detail",{})
+        except ValueError:
+            detail={}
+        code=detail.get("status","") if isinstance(detail,dict) else ""
+        allowed={"invalid_api_key","missing_permissions","quota_exceeded","detected_unusual_activity","invalid_authorization_header","unauthorized","ip_not_allowed","restricted_api_key","invalid_key","insufficient_permissions","api_key_disabled","invalid_api_key_scope","rate_limit_exceeded","voice_not_found","paid_plan_required","invalid_credentials","free_user_not_allowed"}
+        reason=code if code in allowed else "outro"
+        if "voices_read" in str(detail): reason+=" (voices_read)"
+        raise SystemExit(f"ElevenLabs HTTP {e.code} • {reason}")
     except (error.URLError,TimeoutError):
         raise SystemExit('Falha de conexão com ElevenLabs. Confira o histórico de geração antes de repetir.')
 
