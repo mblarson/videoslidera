@@ -64,6 +64,7 @@ def ff(*args):
 def payload(rows):
     text=''; spans=[]
     for i,(_,line,_) in enumerate(rows):
+        line=re.sub(r'\bLidera\b', 'Lidéra', line, flags=re.IGNORECASE)
         if i: text+=' ' if line[:1].islower() else '\n'
         spans.append((len(text),len(text)+len(line)))
         text+=line
